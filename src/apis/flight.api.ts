@@ -1,61 +1,3 @@
-// import 'dotenv/config'; 
-// import { getJson } from "serpapi";
-
-
-
-// console.log(process.env.SERPAPI_API_KEY);
-
-// export interface GetFlightsParams {
-//   departure_id: string;
-//   arrival_id: string;
-//   currency: string;
-//   type: string;
-//   outbound_date: string;
-// }
-
-
-// export const getFlights = (params: GetFlightsParams): Promise<any> => {
-//   return new Promise((resolve, reject) => {
-//     getJson(
-//       {
-//         engine: "google_flights",
-//         departure_id: params.departure_id,
-//         arrival_id: params.arrival_id,
-//         currency: params.currency,
-//         type: params.type,
-//         outbound_date: params.outbound_date,
-//         api_key: process.env.SERPAPI_API_KEY,
-//       },
-//       (json) => {
-//         if (json.error) {
-//           reject(json.error);
-//         } else {
-//           resolve(json["best_flights"]);
-//         }
-//       }
-//     );
-//   });
-// };
-
-// const o : GetFlightsParams = {
-//   departure_id:"SRG",
-//   arrival_id:"DEL",
-//   currency:"USD",
-//   type : "2",
-//   outbound_date: "2026-07-22"
-
-// }
-
-
-// console.log(getFlights(o).then(async (data) => {
-//   console.log(data.best_flights);
-// }));
-
-
-
-
-
-
 import 'dotenv/config';
 import { getJson } from "serpapi";
 
@@ -66,6 +8,7 @@ export interface GetFlightsParams {
   currency: string;
   type: string;
   outbound_date: string;
+  return_date?: string;
 }
 
 // 2. Minimal Output Interface for your Agent
@@ -129,16 +72,19 @@ export function formatFlightsForAgent(rawJson: any): AgentFlightResponse {
 // 4. Clean Async Flight Fetcher
 export const getFlights = (params: GetFlightsParams): Promise<AgentFlightResponse> => {
   return new Promise((resolve, reject) => {
+    const requestParams = {
+      engine: "google_flights",
+      departure_id: params.departure_id,
+      arrival_id: params.arrival_id,
+      currency: params.currency,
+      type: params.type,
+      outbound_date: params.outbound_date,
+      api_key: process.env.SERPAPI_API_KEY,
+      ...(params.return_date ? { return_date: params.return_date } : {}),
+    };
+
     getJson(
-      {
-        engine: "google_flights",
-        departure_id: params.departure_id,
-        arrival_id: params.arrival_id,
-        currency: params.currency,
-        type: params.type,
-        outbound_date: params.outbound_date,
-        api_key: process.env.SERPAPI_API_KEY,
-      },
+      requestParams,
       (json) => {
         if (json.error) {
           reject(json.error);

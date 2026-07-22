@@ -1,0 +1,281 @@
+import { z } from "zod";
+export declare const FrontendFlightOptionSchema: z.ZodObject<{
+    id: z.ZodString;
+    airline: z.ZodString;
+    flightNumber: z.ZodString;
+    priceUSD: z.ZodNumber;
+    priceDisplay: z.ZodString;
+    departureCode: z.ZodString;
+    departureTime: z.ZodString;
+    departureDisplay: z.ZodString;
+    arrivalCode: z.ZodString;
+    arrivalTime: z.ZodString;
+    arrivalDisplay: z.ZodString;
+    totalDurationMinutes: z.ZodNumber;
+    totalDurationDisplay: z.ZodString;
+    stopsCount: z.ZodNumber;
+    layovers: z.ZodArray<z.ZodString>;
+    bookingToken: z.ZodString;
+    oftenDelayed: z.ZodBoolean;
+    score: z.ZodNumber;
+    tags: z.ZodArray<z.ZodString>;
+}, z.core.$strip>;
+export declare const FrontendFlightSectionSchema: z.ZodObject<{
+    status: z.ZodEnum<{
+        invalid_airport: "invalid_airport";
+        no_results: "no_results";
+        ok: "ok";
+        provider_error: "provider_error";
+    }>;
+    route: z.ZodObject<{
+        originQuery: z.ZodString;
+        destinationQuery: z.ZodString;
+        originAirportCode: z.ZodOptional<z.ZodString>;
+        destinationAirportCode: z.ZodOptional<z.ZodString>;
+        travelDate: z.ZodString;
+    }, z.core.$strip>;
+    recommendation: z.ZodString;
+    priceContext: z.ZodNullable<z.ZodObject<{
+        currentLevel: z.ZodString;
+        typicalRange: z.ZodString;
+    }, z.core.$strip>>;
+    options: z.ZodArray<z.ZodObject<{
+        id: z.ZodString;
+        airline: z.ZodString;
+        flightNumber: z.ZodString;
+        priceUSD: z.ZodNumber;
+        priceDisplay: z.ZodString;
+        departureCode: z.ZodString;
+        departureTime: z.ZodString;
+        departureDisplay: z.ZodString;
+        arrivalCode: z.ZodString;
+        arrivalTime: z.ZodString;
+        arrivalDisplay: z.ZodString;
+        totalDurationMinutes: z.ZodNumber;
+        totalDurationDisplay: z.ZodString;
+        stopsCount: z.ZodNumber;
+        layovers: z.ZodArray<z.ZodString>;
+        bookingToken: z.ZodString;
+        oftenDelayed: z.ZodBoolean;
+        score: z.ZodNumber;
+        tags: z.ZodArray<z.ZodString>;
+    }, z.core.$strip>>;
+    errors: z.ZodArray<z.ZodString>;
+}, z.core.$strip>;
+export declare const FrontendHotelOptionSchema: z.ZodObject<{
+    id: z.ZodString;
+    name: z.ZodString;
+    pricePerNightUSD: z.ZodNumber;
+    pricePerNightDisplay: z.ZodString;
+    totalPriceUSD: z.ZodNullable<z.ZodNumber>;
+    totalPriceDisplay: z.ZodNullable<z.ZodString>;
+    rating: z.ZodNullable<z.ZodNumber>;
+    reviewCount: z.ZodNullable<z.ZodNumber>;
+    hotelClass: z.ZodNullable<z.ZodString>;
+    amenities: z.ZodArray<z.ZodString>;
+    description: z.ZodNullable<z.ZodString>;
+    imageUrl: z.ZodNullable<z.ZodString>;
+    bookingLink: z.ZodNullable<z.ZodString>;
+    checkInDate: z.ZodString;
+    checkOutDate: z.ZodString;
+    score: z.ZodNumber;
+    tags: z.ZodArray<z.ZodString>;
+}, z.core.$strip>;
+export declare const FrontendHotelSectionSchema: z.ZodObject<{
+    status: z.ZodEnum<{
+        invalid_location: "invalid_location";
+        no_results: "no_results";
+        ok: "ok";
+        provider_error: "provider_error";
+    }>;
+    location: z.ZodObject<{
+        query: z.ZodString;
+        resolvedCity: z.ZodNullable<z.ZodString>;
+        checkInDate: z.ZodString;
+        checkOutDate: z.ZodString;
+        travelers: z.ZodNumber;
+    }, z.core.$strip>;
+    recommendation: z.ZodString;
+    options: z.ZodArray<z.ZodObject<{
+        id: z.ZodString;
+        name: z.ZodString;
+        pricePerNightUSD: z.ZodNumber;
+        pricePerNightDisplay: z.ZodString;
+        totalPriceUSD: z.ZodNullable<z.ZodNumber>;
+        totalPriceDisplay: z.ZodNullable<z.ZodString>;
+        rating: z.ZodNullable<z.ZodNumber>;
+        reviewCount: z.ZodNullable<z.ZodNumber>;
+        hotelClass: z.ZodNullable<z.ZodString>;
+        amenities: z.ZodArray<z.ZodString>;
+        description: z.ZodNullable<z.ZodString>;
+        imageUrl: z.ZodNullable<z.ZodString>;
+        bookingLink: z.ZodNullable<z.ZodString>;
+        checkInDate: z.ZodString;
+        checkOutDate: z.ZodString;
+        score: z.ZodNumber;
+        tags: z.ZodArray<z.ZodString>;
+    }, z.core.$strip>>;
+    errors: z.ZodArray<z.ZodString>;
+}, z.core.$strip>;
+export declare const FrontendUiSectionSchema: z.ZodObject<{
+    title: z.ZodString;
+    subtitle: z.ZodString;
+    badges: z.ZodArray<z.ZodString>;
+    primaryActionLabel: z.ZodString;
+}, z.core.$strip>;
+export declare const FrontendTripUiSchema: z.ZodObject<{
+    heroTitle: z.ZodString;
+    summary: z.ZodString;
+    highlights: z.ZodArray<z.ZodString>;
+    ctaLabel: z.ZodString;
+    flightSection: z.ZodObject<{
+        title: z.ZodString;
+        subtitle: z.ZodString;
+        badges: z.ZodArray<z.ZodString>;
+        primaryActionLabel: z.ZodString;
+    }, z.core.$strip>;
+    hotelSection: z.ZodObject<{
+        title: z.ZodString;
+        subtitle: z.ZodString;
+        badges: z.ZodArray<z.ZodString>;
+        primaryActionLabel: z.ZodString;
+    }, z.core.$strip>;
+}, z.core.$strip>;
+export declare const FrontendTripResponseSchema: z.ZodObject<{
+    tripRequest: z.ZodPipe<z.ZodObject<{
+        origin: z.ZodString;
+        destination: z.ZodString;
+        startDate: z.ZodString;
+        endDate: z.ZodString;
+        travelers: z.ZodNumber;
+        budgetUSD: z.ZodNullable<z.ZodNumber>;
+        preferences: z.ZodArray<z.ZodString>;
+    }, z.core.$strip>, z.ZodTransform<{
+        origin: string;
+        destination: string;
+        startDate: string;
+        endDate: string;
+        travelers: number;
+        budgetUSD: number | undefined;
+        preferences: string[];
+    }, {
+        origin: string;
+        destination: string;
+        startDate: string;
+        endDate: string;
+        travelers: number;
+        budgetUSD: number | null;
+        preferences: string[];
+    }>>;
+    flights: z.ZodObject<{
+        status: z.ZodEnum<{
+            invalid_airport: "invalid_airport";
+            no_results: "no_results";
+            ok: "ok";
+            provider_error: "provider_error";
+        }>;
+        route: z.ZodObject<{
+            originQuery: z.ZodString;
+            destinationQuery: z.ZodString;
+            originAirportCode: z.ZodOptional<z.ZodString>;
+            destinationAirportCode: z.ZodOptional<z.ZodString>;
+            travelDate: z.ZodString;
+        }, z.core.$strip>;
+        recommendation: z.ZodString;
+        priceContext: z.ZodNullable<z.ZodObject<{
+            currentLevel: z.ZodString;
+            typicalRange: z.ZodString;
+        }, z.core.$strip>>;
+        options: z.ZodArray<z.ZodObject<{
+            id: z.ZodString;
+            airline: z.ZodString;
+            flightNumber: z.ZodString;
+            priceUSD: z.ZodNumber;
+            priceDisplay: z.ZodString;
+            departureCode: z.ZodString;
+            departureTime: z.ZodString;
+            departureDisplay: z.ZodString;
+            arrivalCode: z.ZodString;
+            arrivalTime: z.ZodString;
+            arrivalDisplay: z.ZodString;
+            totalDurationMinutes: z.ZodNumber;
+            totalDurationDisplay: z.ZodString;
+            stopsCount: z.ZodNumber;
+            layovers: z.ZodArray<z.ZodString>;
+            bookingToken: z.ZodString;
+            oftenDelayed: z.ZodBoolean;
+            score: z.ZodNumber;
+            tags: z.ZodArray<z.ZodString>;
+        }, z.core.$strip>>;
+        errors: z.ZodArray<z.ZodString>;
+    }, z.core.$strip>;
+    hotels: z.ZodObject<{
+        status: z.ZodEnum<{
+            invalid_location: "invalid_location";
+            no_results: "no_results";
+            ok: "ok";
+            provider_error: "provider_error";
+        }>;
+        location: z.ZodObject<{
+            query: z.ZodString;
+            resolvedCity: z.ZodNullable<z.ZodString>;
+            checkInDate: z.ZodString;
+            checkOutDate: z.ZodString;
+            travelers: z.ZodNumber;
+        }, z.core.$strip>;
+        recommendation: z.ZodString;
+        options: z.ZodArray<z.ZodObject<{
+            id: z.ZodString;
+            name: z.ZodString;
+            pricePerNightUSD: z.ZodNumber;
+            pricePerNightDisplay: z.ZodString;
+            totalPriceUSD: z.ZodNullable<z.ZodNumber>;
+            totalPriceDisplay: z.ZodNullable<z.ZodString>;
+            rating: z.ZodNullable<z.ZodNumber>;
+            reviewCount: z.ZodNullable<z.ZodNumber>;
+            hotelClass: z.ZodNullable<z.ZodString>;
+            amenities: z.ZodArray<z.ZodString>;
+            description: z.ZodNullable<z.ZodString>;
+            imageUrl: z.ZodNullable<z.ZodString>;
+            bookingLink: z.ZodNullable<z.ZodString>;
+            checkInDate: z.ZodString;
+            checkOutDate: z.ZodString;
+            score: z.ZodNumber;
+            tags: z.ZodArray<z.ZodString>;
+        }, z.core.$strip>>;
+        errors: z.ZodArray<z.ZodString>;
+    }, z.core.$strip>;
+    ui: z.ZodObject<{
+        heroTitle: z.ZodString;
+        summary: z.ZodString;
+        highlights: z.ZodArray<z.ZodString>;
+        ctaLabel: z.ZodString;
+        flightSection: z.ZodObject<{
+            title: z.ZodString;
+            subtitle: z.ZodString;
+            badges: z.ZodArray<z.ZodString>;
+            primaryActionLabel: z.ZodString;
+        }, z.core.$strip>;
+        hotelSection: z.ZodObject<{
+            title: z.ZodString;
+            subtitle: z.ZodString;
+            badges: z.ZodArray<z.ZodString>;
+            primaryActionLabel: z.ZodString;
+        }, z.core.$strip>;
+    }, z.core.$strip>;
+    metadata: z.ZodObject<{
+        generatedAt: z.ZodString;
+        sources: z.ZodArray<z.ZodEnum<{
+            serpapi_google_flights: "serpapi_google_flights";
+            serpapi_google_hotels: "serpapi_google_hotels";
+        }>>;
+    }, z.core.$strip>;
+}, z.core.$strip>;
+export type FrontendFlightOption = z.infer<typeof FrontendFlightOptionSchema>;
+export type FrontendFlightSection = z.infer<typeof FrontendFlightSectionSchema>;
+export type FrontendHotelOption = z.infer<typeof FrontendHotelOptionSchema>;
+export type FrontendHotelSection = z.infer<typeof FrontendHotelSectionSchema>;
+export type FrontendUiSection = z.infer<typeof FrontendUiSectionSchema>;
+export type FrontendTripUi = z.infer<typeof FrontendTripUiSchema>;
+export type FrontendTripResponse = z.infer<typeof FrontendTripResponseSchema>;
+//# sourceMappingURL=frontend-trip.schema.d.ts.map

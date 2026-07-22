@@ -63,3 +63,7 @@ export function resolveCityToIATA(query: string): Airport | null {
   const result = fuse.search(normalizedQuery);
   return result.length > 0 ? result[0]!.item : null;
 }
+
+export function getAirportByIata(iataCode: string): Airport | null {
+  return airportsByIata.get(iataCode.trim().toUpperCase()) ?? null;
+}
